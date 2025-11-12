@@ -1,0 +1,469 @@
+{
+	"info": {
+		"_postman_id": "bae470ed-20c5-4159-b048-84f195de9b94",
+		"name": "Aflevering-PHP-DB",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49799602",
+		"_collection_link": "https://acooltagname-2531852.postman.co/workspace/ACoolTagName's-Workspace~4418e740-192e-45eb-892f-9871e8a584a9/collection/49799602-bae470ed-20c5-4159-b048-84f195de9b94?action=share&source=collection_link&creator=49799602"
+	},
+	"item": [
+		{
+			"name": "primarchs",
+			"item": [
+				{
+					"name": "Get Primarch",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/primarchs?id=20",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"primarchs"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Primarchs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "1234",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/primarchs",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"primarchs"
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": []
+				},
+				{
+					"name": "Post Primarchs",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"followOriginalHttpMethod": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "number",
+									"value": "20",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "Alpharius and Omegon",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "The Hydra",
+									"type": "text"
+								},
+								{
+									"key": "height",
+									"value": "305",
+									"type": "text"
+								},
+								{
+									"key": "legion",
+									"value": "The Alpha Legion",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "I am a liar and that is a lia",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/primarchs/index.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"primarchs",
+								"index.php"
+							]
+						},
+						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+					},
+					"response": []
+				},
+				{
+					"name": "Delet Primarchs",
+					"protocolProfileBehavior": {
+						"followOriginalHttpMethod": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/primarchs?id=",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"primarchs"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Put Primarchs",
+					"protocolProfileBehavior": {
+						"followOriginalHttpMethod": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "number",
+									"value": "20",
+									"type": "text"
+								},
+								{
+									"key": "name",
+									"value": "Alpharius and Omegon",
+									"type": "text"
+								},
+								{
+									"key": "title",
+									"value": "The Hydra",
+									"type": "text"
+								},
+								{
+									"key": "height",
+									"value": "300",
+									"type": "text"
+								},
+								{
+									"key": "legion",
+									"value": "Tha Alpha Legion",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "I am a liar and that is a lia",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/primarchs?id=20",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"primarchs"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "sisters",
+			"item": [
+				{
+					"name": "Get Sister",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "1234",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/soroitas?id=3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"soroitas"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Sisters",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "1234",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/soroitas",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"soroitas"
+							]
+						},
+						"description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+					},
+					"response": []
+				},
+				{
+					"name": "Post Sisters",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successful POST request\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"followOriginalHttpMethod": true
+					},
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Saint Silvana",
+									"type": "text"
+								},
+								{
+									"key": "order",
+									"value": "The Argent Shroud",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "The Order of the Argent Shroud is one of the major Orders Militant of the Adepta Sororitas, or the Sisters of Battle, founded in honour of Saint Silvana by the Ecclesiarch Alexis XXII (the long-lived successor of the great reformer, Sebastian Thor) in the 36th Millennium. ",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/soroitas/index.php",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"soroitas",
+								"index.php"
+							]
+						},
+						"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+					},
+					"response": []
+				},
+				{
+					"name": "Delet Sisters",
+					"protocolProfileBehavior": {
+						"followOriginalHttpMethod": true
+					},
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/soroitas?id=",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"soroitas"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Put Sisters",
+					"protocolProfileBehavior": {
+						"followOriginalHttpMethod": true
+					},
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Saint Lucia",
+									"type": "text"
+								},
+								{
+									"key": "order",
+									"value": "The Valorous Heart",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "The Order of the Valorous Heart is one of the major Orders Militant of the Adepta Sororitas. The Order of the Valorous Heart was founded in honour of Saint Lucia by the Ecclesiarch Alexis XXII, the long-lived successor of the great reformer, Sebastian Thor, in the 36th Millennium. ",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "http://localhost/php-db-aflevering/soroitas?id=3",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"path": [
+								"php-db-aflevering",
+								"soroitas"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
